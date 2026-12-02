@@ -6,10 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beauty Boost - Crear Cuenta</title>
-    <!-- CSS Principal -->
+    
     <link rel="stylesheet" href="${pageContext.request.contextPath}/Vista/css/style.css">
     <style>
-        /* Oculta el ícono nativo de mostrar contraseña que traen por defecto los navegadores */
+        
         input[type="password"]::-ms-reveal,
         input[type="password"]::-ms-clear {
             display: none;
@@ -26,7 +26,7 @@
 </head>
 <body>
 
-    <!-- HEADER CON BOTÓN VOLVER -->
+   
     <header class="custom-header">
         <div class="header-top-row">
             <a href="${pageContext.request.contextPath}/ProductoServlet" class="btn-back-circle" title="Volver">←</a>
@@ -37,10 +37,10 @@
         </div>
     </header>
 
-    <!-- CONTENEDOR DE REGISTRO -->
+    
     <main class="register-container-main">
 
-        <!-- LADO IZQUIERDO: INFORMACIÓN DE BIENVENIDA -->
+        
         <div class="info-card-left">
             <div>
                 <span class="welcome-pill">Bienvenida a Beauty Boost</span>
@@ -59,12 +59,12 @@
             </div>
         </div>
 
-        <!-- LADO DERECHO: FORMULARIO SEGÚN BASE DE DATOS -->
+        
         <div class="form-card-right">
             <h2>Crear cuenta</h2>
             <p class="sub">Completa tus datos para empezar a comprar.</p>
 
-            <!-- MENSAJE DE ERROR O ÉXITO SI EXISTE -->
+            
             <%
                 String errorMsg = (String) request.getAttribute("error");
                 if (errorMsg != null) {
@@ -76,10 +76,10 @@
                 }
             %>
 
-            <!-- FORMULARIO APUNTANDO AL NUEVO REGISTRO SERVLET CON novalidate -->
+            
             <form id="registroForm" action="${pageContext.request.contextPath}/RegistroServlet" method="POST" novalidate>
                 
-                <!-- NOMBRES Y APELLIDOS -->
+                
                 <div class="form-row-double">
                     <div class="form-group-custom">
                         <label for="txtNombre">Nombres</label>
@@ -93,7 +93,7 @@
                     </div>
                 </div>
 
-                <!-- TIPO Y NÚMERO DE DOCUMENTO -->
+               
                 <div class="form-row-double">
                     <div class="form-group-custom">
                         <label for="cboTipoDoc">Tipo de Documento</label>
@@ -107,36 +107,36 @@
                     </div>
                     <div class="form-group-custom">
                         <label for="txtIdentificacion">Número de Documento</label>
-                        <!-- MODIFICADO: maxlength cambiado a 10 y limitación a 10 dígitos -->
+                        
                         <input type="text" id="txtIdentificacion" name="txtIdentificacion" class="form-control-custom" placeholder="Ej. 1098765432" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
                         <div id="errorIdentificacion" class="error-message"></div>
                     </div>
                 </div>
 
-                <!-- TELÉFONO Y FECHA DE NACIMIENTO -->
+               
                 <div class="form-row-double">
                     <div class="form-group-custom">
                         <label for="txtTelefono">Teléfono</label>
-                        <!-- MODIFICADO: maxlength cambiado a 10 -->
+                        
                         <input type="tel" id="txtTelefono" name="txtTelefono" class="form-control-custom" placeholder="Ej. 3158889900" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
                         <div id="errorTelefono" class="error-message"></div>
                     </div>
                     <div class="form-group-custom">
                         <label for="txtFechaNacimiento">Fecha de Nacimiento</label>
-                        <!-- max configurado para permitir únicamente mayores de 18 años (evita fecha actual/reciente y menores) -->
+                       
                         <input type="date" id="txtFechaNacimiento" name="txtFechaNacimiento" class="form-control-custom" max="<%= fechaMaximaNacimiento %>">
                         <div id="errorFechaNacimiento" class="error-message"></div>
                     </div>
                 </div>
 
-                <!-- CORREO ELECTRÓNICO -->
+               
                 <div class="form-group-custom">
                     <label for="txtCorreo">Correo electrónico</label>
                     <input type="email" id="txtCorreo" name="txtCorreo" class="form-control-custom" placeholder="ejemplo@gmail.com">
                     <div id="errorCorreo" class="error-message"></div>
                 </div>
 
-                <!-- CONTRASEÑA CON EL OJITO -->
+                
                 <div class="form-group-custom">
                     <label for="txtClave">Contraseña</label>
                     <div style="position: relative;">
@@ -148,7 +148,7 @@
                     <div id="errorClave" class="error-message"></div>
                 </div>
 
-                <!-- AUTORIZACIÓN DE TRATAMIENTO DE DATOS -->
+               
                 <div class="form-group-custom">
                     <label class="checkbox-label-custom">
                         <input type="checkbox" name="chkAutorizacion" value="SI" checked>
@@ -166,7 +166,7 @@
 
     </main>
 
-    <!-- VENTANA MODAL DE POLÍTICAS DE PRIVACIDAD -->
+    
     <div id="privacyModal" class="modal-overlay">
         <div class="modal-content-box">
             <h3>Política de Privacidad y Tratamiento de Datos Personales — Habeas Data</h3>
@@ -178,7 +178,7 @@
         </div>
     </div>
 
-    <!-- SCRIPTS PARA EL OJITO, MODAL Y VALIDACIÓN ESTÉTICA -->
+
     <script>
         function togglePasswordVisibility() {
             const inputClave = document.getElementById('txtClave');
@@ -189,16 +189,15 @@
             inputClave.type = visible ? 'text' : 'password';
             iconBtn.title = visible ? 'Ocultar contraseña' : 'Mostrar contraseña';
             iconBtn.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
-            // Cuando la contraseña está visible se muestra un ojo normal;
-            // no usamos el emoji del muñeco que se tapa los ojos.
+            
             icon.innerHTML = visible
                 ? '<path d="M2.2 12s3.5-6 9.8-6 9.8 6 9.8 6-3.5 6-9.8 6-9.8-6-9.8-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="currentColor"/>'
                 : '<path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.2 12s3.5-6 9.8-6c2 0 3.7.6 5.1 1.5M21.8 12s-1.5 2.6-4.5 4.2c-1.5.8-3.2 1.2-5.3 1.2-6.3 0-9.8-6-9.8-6s1.4-2.4 4.2-4" fill="none" stroke="currentColor" stroke-width="1.8"/>';
         }
 
-        // Funciones para abrir y cerrar el Modal de Políticas de Privacidad
+        
         function openPrivacyModal(event) {
-            event.preventDefault(); // Evita que el checkbox cambie de estado al hacer clic en el texto
+            event.preventDefault(); 
             document.getElementById('privacyModal').style.display = 'flex';
         }
 
@@ -206,7 +205,7 @@
             document.getElementById('privacyModal').style.display = 'none';
         }
 
-        // Controlador de validación personalizado para mostrar los avisos limpios debajo de cada input
+        
         document.getElementById('registroForm').addEventListener('submit', function(event) {
             let isValid = true;
 
@@ -241,7 +240,7 @@
             const documento = document.getElementById('txtIdentificacion');
             const errorDocumento = document.getElementById('errorIdentificacion');
             
-            // MODIFICADO: Validación estricta de exactamente 10 dígitos para el documento con alerta
+
             if (documento && documento.value.trim().length > 0) {
                 if (documento.value.trim().length !== 10) {
                     errorDocumento.textContent = '⚠ Le falta un dígito al número de documento (debe tener exactamente 10 dígitos)';
@@ -255,7 +254,7 @@
             const telefono = document.getElementById('txtTelefono');
             const errorTelefono = document.getElementById('errorTelefono');
             
-            // MODIFICADO: Validación estricta de exactamente 10 dígitos para el teléfono con alerta
+          
             if (telefono && telefono.value.trim().length > 0) {
                 if (telefono.value.trim().length !== 10) {
                     errorTelefono.textContent = '⚠ Le falta un dígito al número de celular (debe tener exactamente 10 dígitos)';
@@ -265,7 +264,7 @@
                 }
             }
             
-            // Validación estricta de Fecha de Nacimiento (Mayor de 18 años / No fecha actual o futura)
+            
             const inputFecha = document.getElementById('txtFechaNacimiento');
             const errorFecha = document.getElementById('errorFechaNacimiento');
             errorFecha.style.display = 'none';
@@ -297,7 +296,7 @@
 
             if (!validateField('txtCorreo', 'errorCorreo', true)) isValid = false;
 
-            // La contraseña debe tener mínimo 8 caracteres.
+            
             const inputClave = document.getElementById('txtClave');
             const errorClave = document.getElementById('errorClave');
             errorClave.style.display = 'none';
@@ -317,10 +316,9 @@
             }
 
             if (!isValid) {
-                event.preventDefault(); // Evita el envío si hay campos vacíos o incorrectos
+                event.preventDefault(); 
             } else {
-                // Evita doble clic y dobles POST que puedan crear la cuenta y luego
-                // mostrar erróneamente "correo ya registrado" en la segunda petición.
+                
                 const btn = document.getElementById('btnCrearCuenta');
                 btn.disabled = true;
                 btn.textContent = 'CREANDO CUENTA...';

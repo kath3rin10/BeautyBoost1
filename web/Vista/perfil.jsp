@@ -43,12 +43,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beauty Boost - Mi Perfil</title>
-    <!-- ENLACE AL ARCHIVO CSS EXTERNO -->
+    
     <link rel="stylesheet" href="${pageContext.request.contextPath}/Vista/css/style.css?v=20261001-logo">
 </head>
 <body class="profile-page" data-context-path="${pageContext.request.contextPath}" data-cloudinary-base="<%= CloudinaryConfig.BASE_URL %>" data-user-email="<%= user.getCorreo() %>" data-logged-in="true">
 
-    <!-- HEADER PRINCIPAL: misma estructura visual del catálogo -->
+    
     <header class="custom-header profile-store-header">
         <div class="header-top-row">
             <div class="header-logo-circle">
@@ -73,7 +73,7 @@
         </div>
     </nav>
 
-    <!-- CONTENEDOR PRINCIPAL PERFIL -->
+    
     <main class="profile-container">
         
         <% if (mensajeExito != null) { %>
@@ -83,14 +83,14 @@
             <div class="alert-box alert-danger"><%= mensajeError %></div>
         <% } %>
 
-        <!-- BREADCRUMB -->
+        
         <div class="breadcrumb">
             <a href="${pageContext.request.contextPath}/ProductoServlet">🏠 Inicio (Catálogo)</a>
             <span class="breadcrumb-separator">&gt;</span>
             <span id="lblBreadcrumbCurrent" class="breadcrumb-current">Información Personal</span>
         </div>
 
-        <!-- HERO CARD -->
+        
         <section class="hero-profile-card">
             <div class="profile-info-left">
                 <img src="<%= CloudinaryConfig.BASE_URL %>logo.png" alt="Avatar" class="avatar-img">
@@ -120,10 +120,9 @@
             </div>
         </section>
 
-        <!-- LAYOUT GRID -->
+        
         <div class="profile-grid-layout">
             
-            <!-- SIDEBAR -->
             <aside>
                 <div class="sidebar-card">
                     <span class="sidebar-title-label">Centro de Control</span>
@@ -160,7 +159,7 @@
                 </div>
             </aside>
 
-            <!-- PANEL PRINCIPAL -->
+            
             <section class="content-panel">
                 
                 <!-- PESTAÑA 1 -->
@@ -193,7 +192,7 @@
                                         }
                                     }
                                 %>
-                                <!-- Campo oculto para mantener el valor al enviar el formulario -->
+                                
                                 <input type="hidden" name="tipoDocumento" value="<%= idTipoDocActual %>">
                             </div>
                             <div class="form-group">
@@ -227,14 +226,14 @@
                         </div>
                     </form>
 
-                   <!-- GESTIÓN DE DATOS SENSIBLES -->
+                   
                     <div style="margin-top: 25px; padding: 18px; background: #fff8f6; border: 1px solid #e8d5d0; border-radius: 8px;">
                         <h4 style="margin-bottom: 6px; color: #5a3e36; font-size: 15px;">🔒 Gestión de Datos Sensibles</h4>
                         <p style="font-size: 13px; color: #666; margin-bottom: 12px;">¿Necesitas modificar tu Tipo de Documento, Número de Identificación o Fecha de Nacimiento? Envía una solicitud formal al equipo de soporte.</p>
                         <button type="button" onclick="abrirModalSensible()" style="background-color: #7d5a50; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Solicitar Modificación de Datos Sensibles</button>
                     </div>
 
-                    <!-- MODAL FORMULARIO DE SOLICITUD -->
+                    
                     <div id="customModalSensible" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); justify-content: center; align-items: center; z-index: 9999;">
                         <div style="background: #ffffff; padding: 30px; border-radius: 12px; max-width: 450px; width: 90%; text-align: left; box-shadow: 0 10px 30px rgba(90, 62, 54, 0.25); border: 1px solid #e8d5d0; font-family: inherit;">
                             <div style="text-align: center; font-size: 28px; margin-bottom: 5px;">🔒</div>
@@ -496,7 +495,6 @@
                             <button type="button" class="favorite-remove-btn" onclick="quitarFavoritoPerfil(<%= fav.getIdProducto() %>)" title="Quitar de favoritos">♥</button>
                             <div class="favorite-profile-image"><img src="<%= src %>" alt="<%= fav.getNombreProd() %>" onerror="this.src='<%= request.getContextPath() %>/Vista/img/default.jpg'"></div>
                             <div class="favorite-profile-info">
-                                <span>BEAUTY BOOST</span>
                                 <h4><%= fav.getNombreProd() %></h4>
                                 <strong>$ <%= String.format("%,.0f", fav.getPrecio()).replace(",", ".") %></strong>
                                 <button type="button" class="btn-action-primary" onclick="abrirModalDetalle(<%= fav.getIdProducto() %>)">Ver producto</button>
@@ -514,7 +512,7 @@
 
 
 
-    <!-- MODAL DE PRODUCTO DESDE FAVORITOS -->
+    
     <div id="productModal" class="product-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalNombre" hidden>
         <div class="modal-panel product-modal-panel">
             <button type="button" data-action="close-product-modal" class="modal-close" aria-label="Cerrar detalles">×</button>
@@ -604,7 +602,7 @@
         </div>
     </div>
 
-    <!-- SCRIPT DE PESTAÑAS Y MODAL CONECTADO AL SERVLET -->
+
     <script>
         function switchTab(tabId, titleText) {
             for (let i = 1; i <= 5; i++) {

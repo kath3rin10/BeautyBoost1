@@ -8,17 +8,28 @@
         response.sendRedirect(request.getContextPath() + "/Vista/Login.jsp");
         return;
     }
-    double ventasTotales = request.getAttribute("ventasTotales") instanceof Number ? ((Number) request.getAttribute("ventasTotales")).doubleValue() : 0D;
-    int pedidosPendientes = request.getAttribute("pedidosPendientes") instanceof Number ? ((Number) request.getAttribute("pedidosPendientes")).intValue() : 0;
-    int stockBajo = request.getAttribute("stockBajo") instanceof Number ? ((Number) request.getAttribute("stockBajo")).intValue() : 0;
-    int clientesRegistrados = request.getAttribute("clientesRegistrados") instanceof Number ? ((Number) request.getAttribute("clientesRegistrados")).intValue() : 0;
-    int productosRegistrados = request.getAttribute("productosRegistrados") instanceof Number ? ((Number) request.getAttribute("productosRegistrados")).intValue() : 0;
+    double ventasTotales = request.getAttribute("ventasTotales") 
+            instanceof Number ? ((Number) request.getAttribute("ventasTotales")).doubleValue() : 0D;
+    int pedidosPendientes = request.getAttribute("pedidosPendientes") 
+            instanceof Number ? ((Number) request.getAttribute("pedidosPendientes")).intValue() : 0;
+    int stockBajo = request.getAttribute("stockBajo") 
+            instanceof Number ? ((Number) request.getAttribute("stockBajo")).intValue() : 0;
+    int clientesRegistrados = request.getAttribute("clientesRegistrados") 
+            instanceof Number ? ((Number) request.getAttribute("clientesRegistrados")).intValue() : 0;
+    int productosRegistrados = request.getAttribute("productosRegistrados") 
+            instanceof Number ? ((Number) request.getAttribute("productosRegistrados")).intValue() : 0;
+    
+    
     List<Number> ventasMensuales = (List<Number>) request.getAttribute("ventasMensuales");
     List<Number> pedidosMensuales = (List<Number>) request.getAttribute("pedidosMensuales");
     List<Map<String,Object>> inventarioDashboard = (List<Map<String,Object>>) request.getAttribute("inventarioDashboard");
-    int stockActivo = request.getAttribute("stockActivo") instanceof Number ? ((Number)request.getAttribute("stockActivo")).intValue() : 0;
-    int stockBajoCount = request.getAttribute("stockBajoCount") instanceof Number ? ((Number)request.getAttribute("stockBajoCount")).intValue() : 0;
-    int stockAgotado = request.getAttribute("stockAgotado") instanceof Number ? ((Number)request.getAttribute("stockAgotado")).intValue() : 0;
+    int stockActivo = request.getAttribute("stockActivo") 
+            instanceof Number ? ((Number)request.getAttribute("stockActivo")).intValue() : 0;
+    int stockBajoCount = request.getAttribute("stockBajoCount") 
+            instanceof Number ? ((Number)request.getAttribute("stockBajoCount")).intValue() : 0;
+    int stockAgotado = request.getAttribute("stockAgotado") 
+            instanceof Number ? ((Number)request.getAttribute("stockAgotado")).intValue() : 0;
+    
     StringBuilder salesJson = new StringBuilder("[");
     StringBuilder ordersJson = new StringBuilder("[");
     for (int i = 0; i < 12; i++) {

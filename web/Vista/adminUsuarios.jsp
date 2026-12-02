@@ -25,7 +25,7 @@
 <td><span><%=usr.getRolesIdRol()==1?"Administrador":"Cliente"%></span></td><td><span class="status-badge <%= "Inactivo".equalsIgnoreCase(estado)?"inactive":"active" %>"><%=estado%></span></td>
 <td><div class="admin-row-actions"><button type="button" class="user-action" title="Editar usuario" aria-label="Editar usuario" data-modal-open="editarUsuarioModal" data-id="<%=usr.getIdUsuario()%>" data-nombre="<%=usr.getNombre()==null?"":usr.getNombre()%>" data-apellido="<%=usr.getApellido()==null?"":usr.getApellido()%>" data-correo="<%=usr.getCorreo()==null?"":usr.getCorreo()%>" data-telefono="<%=usr.getTelefono()==null?"":usr.getTelefono()%>" data-documento="<%=usr.getNumeroIdentificacion()==null?"":usr.getNumeroIdentificacion()%>" data-rol="<%=usr.getRolesIdRol()%>" data-estado="<%=estado%>" data-fecha="<%=usr.getFechaNacimiento()!=null?new java.text.SimpleDateFormat("yyyy-MM-dd").format(usr.getFechaNacimiento()):""%>" data-tipo-documento="<%=usr.getTipoDocumentoIdTipoDocumento()%>" data-tipo-usuario="<%=usr.getTipoUsuarioIdTipoUsuario()%>" data-autorizacion="<%=usr.getAutorizacionDatos()==null?"SI":usr.getAutorizacionDatos()%>"><i class="fas fa-pen"></i><span>Editar</span></button>
 <a class="user-action" title="Ver perfil" aria-label="Ver perfil" href="${pageContext.request.contextPath}/AdminUsuariosServlet?action=ver&idUsuario=<%=usr.getIdUsuario()%>"><i class="fas fa-eye"></i><span>Ver</span></a>
-<form action="${pageContext.request.contextPath}/AdminUsuariosServlet" method="POST" onsubmit="return confirm('¿Eliminar este usuario? Esta acción no se puede deshacer.');"><input type="hidden" name="action" value="eliminar"><input type="hidden" name="idUsuario" value="<%=usr.getIdUsuario()%>"><button class="user-action delete" type="submit" title="Eliminar usuario" aria-label="Eliminar usuario"><i class="fas fa-trash"></i><span>Eliminar</span></button></form></div></td></tr>
+<form action="${pageContext.request.contextPath}/AdminUsuariosServlet" method="POST" class="form-eliminar-usuario" data-user-name="<%= usr.getNombre() == null ? "" : usr.getNombre() %> <%= usr.getApellido() == null ? "" : usr.getApellido() %>"><input type="hidden" name="action" value="eliminar"><input type="hidden" name="idUsuario" value="<%=usr.getIdUsuario()%>"><button class="user-action delete" type="submit" title="Eliminar usuario" aria-label="Eliminar usuario"><i class="fas fa-trash"></i><span>Eliminar</span></button></form></div></td></tr>
 <%}}else{%><tr><td colspan="6" class="empty-admin-state">No hay usuarios registrados en la base de datos.</td></tr><%}%>
 </tbody></table></div></section>
 </section></main>
@@ -53,6 +53,82 @@
 <label>Estado<select class="form-control" name="estadoUsuario" id="editEstado" required><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></label>
 <label>Autorización de datos<select class="form-control" name="autorizacionDatos" id="editAutorizacion"><option value="SI">Sí</option><option value="NO">No</option></select></label>
 <div class="modal-actions full"><button type="button" class="btn-secondary" data-modal-close>Cancelar</button><button class="btn-admin" type="submit"><i class="fas fa-save"></i> Guardar cambios</button></div></form></div></div>
+
+<div class="bb-modal-overlay" id="eliminarUsuarioModal" hidden>
+    <div class="bb-modal-card bb-delete-modal-card">
+        <div class="bb-modal-head">
+            <div class="bb-delete-title-wrap">
+                <span class="bb-delete-badge"><i class="fas fa-triangle-exclamation"></i> ACCIÓN IRREVERSIBLE</span>
+                <h2>Eliminar usuario</h2>
+            </div>
+            <button type="button" class="bb-modal-close" id="btnCerrarEliminarUsuario" aria-label="Cerrar">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+        <div class="bb-delete-body">
+            <div class="bb-delete-icon-circle" aria-hidden="true">
+                <i class="fas fa-trash-can"></i>
+            </div>
+            <p id="textoEliminarUsuario" class="bb-delete-message">
+                ¿Seguro que deseas eliminar este usuario? Esta acción no se puede deshacer.
+            </p>
+        </div>
+        <div class="modal-actions full bb-delete-actions">
+            <button type="button" class="btn-secondary bb-btn-cancelar-modal" id="btnCancelarEliminarUsuario">Cancelar</button>
+            <button type="button" class="btn-admin bb-btn-eliminar-modal" id="btnConfirmarEliminarUsuario">
+                <i class="fas fa-trash"></i> Sí, eliminar
+            </button>
+        </div>
+    </div>
+</div>
 <script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-modal-open="editarUsuarioModal"]').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset;[['editId','id'],['editNombre','nombre'],['editApellido','apellido'],['editCorreo','correo'],['editTelefono','telefono'],['editDocumento','documento'],['editFecha','fecha'],['editTipoDocumento','tipoDocumento'],['editTipoUsuario','tipoUsuario'],['editRol','rol'],['editEstado','estado'],['editAutorizacion','autorizacion']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.value=d[k]||'';});}));});</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const modalEliminar = document.getElementById('eliminarUsuarioModal');
+    const textoEliminar = document.getElementById('textoEliminarUsuario');
+    const btnConfirmar = document.getElementById('btnConfirmarEliminarUsuario');
+    const btnCancelar = document.getElementById('btnCancelarEliminarUsuario');
+    const btnCerrar = document.getElementById('btnCerrarEliminarUsuario');
+    let formularioPendiente = null;
+
+    function cerrarModalEliminar() {
+        if (modalEliminar) modalEliminar.hidden = true;
+        formularioPendiente = null;
+    }
+
+    document.querySelectorAll('.form-eliminar-usuario').forEach(form => {
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            formularioPendiente = form;
+            const nombre = (form.dataset.userName || '').trim();
+            if (textoEliminar) {
+                textoEliminar.textContent = nombre
+                    ? `¿Seguro que deseas eliminar a "${nombre}"? Esta acción no se puede deshacer.`
+                    : '¿Seguro que deseas eliminar este usuario? Esta acción no se puede deshacer.';
+            }
+            if (modalEliminar) modalEliminar.hidden = false;
+        });
+    });
+
+    if (btnConfirmar) {
+        btnConfirmar.addEventListener('click', () => {
+            if (formularioPendiente) {
+                const formAEnviar = formularioPendiente;
+                cerrarModalEliminar();
+                formAEnviar.submit();
+            }
+        });
+    }
+
+    if (btnCancelar) btnCancelar.addEventListener('click', cerrarModalEliminar);
+    if (btnCerrar) btnCerrar.addEventListener('click', cerrarModalEliminar);
+    if (modalEliminar) {
+        modalEliminar.addEventListener('click', e => {
+            if (e.target === modalEliminar) cerrarModalEliminar();
+        });
+    }
+});
+</script>
 <%@ include file="admin/includes/footer.jspf" %>
 </body></html>

@@ -29,10 +29,10 @@
         </div>
     </header>
 
-    <!-- CONTENEDOR PRINCIPAL DE LOGIN -->
+    
     <main class="login-container-main">
 
-        <!-- LADO IZQUIERDO: MENSAJE BIENVENIDA Y FRASE DE LA MARCA -->
+        
         <div class="info-card-left">
             <div>
                 <span class="welcome-pill">✦ Bienvenida de nuevo</span>
@@ -47,12 +47,12 @@
             </div>
         </div>
 
-        <!-- LADO DERECHO: FORMULARIO DE ACCESO -->
+        
         <div class="form-card-right">
             <h2 style="font-family: 'Playfair Display', serif; font-size: 26px; color: #1f1b1b; margin-top: 0; margin-bottom: 5px;">Iniciar Sesión</h2>
             <p style="color: #777; font-size: 13px; margin-bottom: 20px;">Ingresa tus credenciales de acceso</p>
 
-            <!-- MENSAJES DEL SERVIDOR: ÉXITO EN VERDE / ERROR EN ROJO -->
+            
             <%
                 String successMsg = (String) request.getAttribute("success");
                 if (successMsg == null) {
@@ -80,7 +80,7 @@
                 }
             %>
 
-            <!-- Formulario apuntando hacia LoginServlet con novalidate para evitar alertas nativas -->
+            
             <form id="loginForm" action="${pageContext.request.contextPath}/LoginServlet" method="POST" novalidate>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label for="txtCorreo" style="display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 5px;">Gmail</label>
@@ -88,7 +88,7 @@
                     <div id="errorCorreo" class="error-message"></div>
                 </div>
 
-                <!-- CONTRASEÑA CON EL OJITO INTEGRADO -->
+                
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label for="txtPassword" style="display: block; font-size: 12px; font-weight: 600; color: #333; margin-bottom: 5px;">Contraseña</label>
                     <div style="position: relative;">
@@ -106,7 +106,7 @@
                 
                 <button type="submit" class="btn-primary" style="width:100%; background: #e2beaf; color: #2b2b2b; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; letter-spacing: 1px; font-size: 13px;">ENTRAR</button>
 
-                <!-- APARTADO PARA REGISTRARSE -->
+                
                 <p style="text-align: center; font-size: 13px; color: #666; margin-top: 20px;">
                     ¿No tienes una cuenta? 
                     <a href="${pageContext.request.contextPath}/Vista/Registro.jsp" style="color: #1f1b1b; font-weight: 700; text-decoration: none;">Regístrate aquí</a>
@@ -116,7 +116,7 @@
 
     </main>
 
-    <!-- SCRIPTS PARA EL OJITO Y VALIDACIÓN ESTÉTICA -->
+    
     <script>
         function togglePasswordVisibility() {
             const inputPassword = document.getElementById('txtPassword');
@@ -132,7 +132,7 @@
                 : '<path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.2 12s3.5-6 9.8-6c2 0 3.7.6 5.1 1.5M21.8 12s-1.5 2.6-4.5 4.2c-1.5.8-3.2 1.2-5.3 1.2-6.3 0-9.8-6-9.8-6s1.4-2.4 4.2-4" fill="none" stroke="currentColor" stroke-width="1.8"/>';
         }
 
-        // Controlador de validación personalizado para mostrar los avisos limpios debajo de los inputs
+        
         document.getElementById('loginForm').addEventListener('submit', function(event) {
             let isValid = true;
 
@@ -142,7 +142,7 @@
             const inputPassword = document.getElementById('txtPassword');
             const errorPassword = document.getElementById('errorPassword');
 
-            // Limpiar estados previos
+            
             errorCorreo.style.display = 'none';
             errorCorreo.textContent = '';
             inputCorreo.classList.remove('error-input');
@@ -151,7 +151,7 @@
             errorPassword.textContent = '';
             inputPassword.classList.remove('error-input');
 
-            // Validación de correo
+            
             const valorCorreo = inputCorreo.value.trim();
             if (valorCorreo === '') {
                 errorCorreo.textContent = '⚠ Completa este campo';
@@ -165,7 +165,7 @@
                 isValid = false;
             }
 
-            // Validación de contraseña
+            
             if (inputPassword.value.trim() === '') {
                 errorPassword.textContent = '⚠ Completa este campo';
                 errorPassword.style.display = 'block';
@@ -174,7 +174,7 @@
             }
 
             if (!isValid) {
-                event.preventDefault(); // Evita el envío si hay campos vacíos o incorrectos
+                event.preventDefault(); 
             }
         });
     </script>

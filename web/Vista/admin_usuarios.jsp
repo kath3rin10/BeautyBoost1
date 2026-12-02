@@ -9,7 +9,10 @@
  session.removeAttribute("mensajeExito");session.removeAttribute("mensajeError");
  String tituloAdmin="USUARIOS Y ROLES";
 %>
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Beauty Boost | Usuarios y Roles</title><%@ include file="admin/includes/head.jspf" %></head>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Beauty Boost | Usuarios y Roles</title>
+        <%@ include file="admin/includes/head.jspf" %></head>
 <body class="bb-admin-body">
 <%@ include file="admin/includes/sidebar.jspf" %>
 <main class="bb-main"><%@ include file="admin/includes/topbar.jspf" %>

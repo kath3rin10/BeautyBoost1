@@ -33,7 +33,6 @@
 </head>
 <body class="catalog-page" data-cloudinary-base="<%= CloudinaryConfig.BASE_URL %>">
 
-    <!-- HEADER SUPERIOR ESTRUCTURADO -->
     <header class="custom-header">
         <div class="header-top-row">
             <div class="header-logo-circle">
@@ -46,7 +45,6 @@
         </div>
     </header>
 
-    <!-- NAVBAR HORIZONTAL DE NAVEGACIÓN Y BÚSQUEDA -->
     <nav class="horizontal-navbar">
         <div class="navbar-categories">
             <a href="${pageContext.request.contextPath}/ProductoServlet" class="navbar-link">Todo</a>
@@ -62,7 +60,6 @@
         </div>
     </nav>
 
-    <!-- CONTENEDOR PRINCIPAL DEL CARRITO -->
     <main class="cart-page-shell">
         <div class="cart-breadcrumb-wrap">
             <a href="${pageContext.request.contextPath}/ProductoServlet" class="cart-back-link">← Seguir comprando</a>
@@ -87,7 +84,6 @@
                     <a href="${pageContext.request.contextPath}/ProductoServlet" class="cart-add-more">+ Agregar más</a>
                 </div>
                 <div id="cartItemsContainer">
-                    <!-- Se llena dinámicamente con JavaScript -->
                 </div>
             </section>
 
@@ -129,12 +125,12 @@
         </div>
     </main>
 
-    <!-- SCRIPT DE RENDERIZADO Y GESTIÓN DEL CARRITO -->
+    
     <script>
         window.contextPath = "${pageContext.request.contextPath}";
         const userEmail = "<%= correoLogin %>";
 
-        // Función clave para aislar el carrito por cada usuario
+        
         function obtenerCarritoKey() {
             return 'beautyBoostCart_' + (userEmail ? userEmail : 'invitado');
         }

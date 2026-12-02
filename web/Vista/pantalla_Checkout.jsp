@@ -29,7 +29,6 @@
 </head>
 <body class="catalog-page checkout-body">
 
-    <!-- HEADER SUPERIOR -->
     <header class="custom-header no-print">
         <div class="header-top-row">
             <div class="header-logo-circle">
@@ -42,7 +41,6 @@
         </div>
     </header>
 
-    <!-- NAVBAR HORIZONTAL -->
     <nav class="horizontal-navbar no-print">
         <div class="navbar-categories">
             <a href="${pageContext.request.contextPath}/ProductoServlet" class="navbar-link">Todo</a>
@@ -58,7 +56,6 @@
         </div>
     </nav>
 
-    <!-- BARRA DE PASOS -->
     <div class="no-print checkout-steps-bar">
         <div class="step-pill active" id="pillStep1">
             <span class="step-number" id="numStep1">1</span>
@@ -76,7 +73,6 @@
         </div>
     </div>
 
-    <!-- MENSAJE DE CARRITO GENERADO POR EL SERVLET -->
     <% if (request.getAttribute("mensajeCarritoServidor") != null) { %>
     <div class="checkout-server-alert no-print" role="alert">
         <div class="checkout-server-alert-icon">🛍</div>
@@ -88,21 +84,17 @@
     </div>
     <% } %>
 
-    <!-- CONTENEDOR PRINCIPAL CHECKOUT -->
     <main class="checkout-main-container <%= request.getAttribute("mensajeCarritoServidor") != null ? "checkout-empty-server" : "" %>">
         
         <div class="checkout-grid-layout" id="checkoutMainLayout">
             
-            <!-- COLUMNA IZQUIERDA -->
             <div id="leftStepContent">
                 
-                <!-- PASO 1: DATOS DE ENTREGA Y ENVÍO -->
                 <div id="viewStep1">
                     <span class="checkout-process-tag">● PROCESO DE COMPRA</span>
                     <h2 class="checkout-section-title">1. Datos de Entrega y Envío</h2>
                     <p class="checkout-section-desc">Selecciona tu dirección de residencia y escoge el método de despacho ideal para tus cosméticos.</p>
 
-                    <!-- DIRECCIONES REALES DEL USUARIO -->
                     <div class="checkout-card-box">
                         <div class="checkout-card-header">
                             <strong class="checkout-card-title">📍 Dirección de envío</strong>
@@ -143,7 +135,6 @@
                         <% } %>
                     </div>
 
-                    <!-- TIPO DE ENVÍO -->
                     <h3 class="checkout-subsection-title">Tipo de Envío <small class="checkout-subtitle-note">Empaquetado biodegradable incluido</small></h3>
                     
                     <div class="shipping-option selected" id="optEstandar" onclick="seleccionarEnvio('estandar', 0)">
@@ -174,7 +165,6 @@
                         </div>
                     </div>
 
-                    <!-- INSTRUCCIONES REPARTIDOR -->
                     <div class="checkout-instructions-box">
                         <label class="checkout-label">Instrucciones para el Repartidor <small class="checkout-subtitle-note">(Opcional)</small></label>
                         <textarea placeholder="Ej: Dejar en portería o timbre 402, llamar antes de llegar..." class="checkout-textarea"></textarea>
@@ -187,13 +177,11 @@
                     </div>
                 </div>
 
-                <!-- PASO 2: MÉTODO DE PAGO -->
                 <div id="viewStep2" class="checkout-hidden-view">
                     
                     <span class="checkout-process-tag">● PASO SEGURO</span>
                     <h2 class="checkout-section-title">2. Método de Pago</h2>
 
-                    <!-- PESTAÑAS DE PAGO -->
                     <div class="checkout-payment-tabs">
                         <div class="payment-tab" id="tabWompi" onclick="cambiarTabPago('wompi')">
                             💳 Pagar en línea con Wompi<br><small class="checkout-tab-sub">Tarjeta, PSE, Nequi y más</small>
@@ -203,7 +191,6 @@
                         </div>
                     </div>
 
-                    <!-- FORMULARIO TARJETA -->
                     <div class="checkout-card-form checkout-cod-box" id="formContraentrega" style="display:none;">
                         <div class="checkout-cod-icon">📦</div>
                         <div>
@@ -236,20 +223,17 @@
 
             </div>
 
-            <!-- COLUMNA DERECHA: RESUMEN DE COMPRA -->
             <div class="checkout-summary-container" id="rightSummaryContainer">
                 <div class="checkout-summary-header">
                     <h3 class="checkout-summary-title">Resumen del pedido</h3>
                     <span class="checkout-summary-badge" id="lblNumArticulos">0 Artículos</span>
                 </div>
                 
-                <!-- CUPÓN -->
                 <div class="checkout-coupon-box">
                     <input type="text" placeholder="Código promo (Ej: BOOST10)" class="checkout-input-coupon">
                     <button type="button" class="checkout-coupon-btn">Aplicar</button>
                 </div>
 
-                <!-- LISTA DE PRODUCTOS DEL CARRITO -->
                 <div id="checkoutItemsList" class="checkout-items-scroll">
                 </div>
 
@@ -281,10 +265,8 @@
 
         </div>
 
-        <!-- PASO 3: CONFIRMACIÓN Y ESTADO DEL PEDIDO -->
         <div id="viewStep3" class="checkout-confirmation-view" hidden>
             
-            <!-- HEADER DE LOGO EXCLUSIVO PARA IMPRESIÓN -->
             <div class="print-logo-header">
                 <div class="checkout-print-brand">BEAUTY BOOST</div>
                 <div class="checkout-print-meta">COMPROBANTE OFICIAL DE COMPRA<br>www.beautyboost.com.co</div>
@@ -367,7 +349,7 @@
 
             </div>
 
-            <!-- BOTONES FINALES -->
+            
             <div class="no-print checkout-final-buttons">
                 <a href="${pageContext.request.contextPath}/ProductoServlet" class="btn-primary-brown checkout-anchor-btn">🛍️ Seguir comprando en el catálogo</a>
             </div>
@@ -378,7 +360,7 @@
 
 
 
-    <!-- SCRIPT DE NAVEGACIÓN Y ENVÍO A MYSQL -->
+    
     <script>
         window.contextPath = "${pageContext.request.contextPath}";
         const userEmail = "<%= correoUsuario %>";

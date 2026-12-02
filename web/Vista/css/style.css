@@ -1,20 +1,3 @@
-/* =============================================================
-   BEAUTY BOOST — HOJA DE ESTILOS ÚNICA
-   =============================================================
-   Este archivo consolida, SIN CAMBIAR EL ORDEN DE CASCADA, los
-   estilos que originalmente estaban separados en:
-   style.css, formularios.css, admin-layout.css, admin-responsive.css,
-   admin-productos.css, admin-views-responsive.css y admin-final-views.css.
-
-   No eliminar reglas de las secciones siguientes: son parte del diseño
-   y de la funcionalidad responsive del sitio y del rol administrador.
-   ============================================================= */
-
-/* ===================== style.css ===================== */
-
-/* =====================================================
-   BEAUTY BOOST — DESIGN SYSTEM
-   ===================================================== */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{
  --bb-rose-50:#fff7fa; --bb-rose-100:#fde9f0; --bb-rose-200:#f7ccd9; --bb-rose-300:#edabc0;
@@ -4106,3 +4089,362 @@ body.portada-page .welcome-indicators{display:none!important;}
 .bb-v5-quantity{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:9px!important;color:#564149!important;font-size:10px!important;font-weight:800!important}
 .bb-v5-add{width:100%!important;min-height:50px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#9d3455,#b74668)!important;color:#fff!important;font-size:14px!important;font-weight:900!important;cursor:pointer!important;box-shadow:0 9px 20px rgba(157,52,85,.18)!important}.bb-v5-add:disabled{opacity:.45!important;cursor:not-allowed!important}
 @media(max-width:760px){.bb-v5-overlay.modal-visible{padding:10px!important}.bb-v5-modal{width:96vw!important;height:94vh!important;grid-template-columns:1fr!important;grid-template-rows:300px minmax(0,1fr)!important;border-radius:20px!important}.bb-v5-gallery{padding:17px!important}.bb-v5-gallery-label{padding-bottom:8px!important;font-size:7px!important}.bb-v5-main-image{padding:14px!important}.bb-v5-gallery-footer{height:52px!important}.bb-v5-thumb{width:44px!important;height:44px!important;flex-basis:44px!important}.bb-v5-swatch{width:34px!important;height:34px!important;flex-basis:34px!important}.bb-v5-details-scroll{padding:24px 20px 16px!important}.bb-v5-title{font-size:28px!important;margin-right:30px!important}.bb-v5-price{font-size:25px!important}.bb-v5-purchase{padding:11px 20px 15px!important}}
+
+
+/* BEAUTY BOOST — MODAL FINAL / LAYOUT DE REFERENCIA */
+#productModal.bb-v5-overlay.modal-visible{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    position:fixed !important;
+    inset:0 !important;
+    z-index:99999 !important;
+    padding:24px !important;
+    overflow:hidden !important;
+    background:rgba(43,31,36,.68) !important;
+    backdrop-filter:blur(7px) !important;
+    -webkit-backdrop-filter:blur(7px) !important;
+}
+#productModal.bb-v5-overlay .bb-v5-modal{
+    position:relative !important;
+    width:min(1060px, calc(100vw - 48px)) !important;
+    height:min(700px, calc(100vh - 48px)) !important;
+    max-width:none !important;
+    max-height:none !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    display:flex !important;
+    flex-direction:row !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+    border-radius:26px !important;
+    background:#fff !important;
+    box-shadow:0 28px 80px rgba(35,22,29,.34) !important;
+}
+#productModal.bb-v5-overlay .bb-v5-close{
+    position:absolute !important;
+    top:15px !important;
+    right:15px !important;
+    z-index:50 !important;
+    width:40px !important;
+    height:40px !important;
+    min-width:40px !important;
+    padding:0 !important;
+    border:1px solid #eadfe3 !important;
+    border-radius:50% !important;
+    background:#fff !important;
+    color:#4b343c !important;
+    font-size:23px !important;
+    line-height:1 !important;
+    display:grid !important;
+    place-items:center !important;
+}
+#productModal.bb-v5-overlay .bb-v5-gallery{
+    flex:0 0 47% !important;
+    width:47% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    padding:24px !important;
+    overflow:hidden !important;
+    background:linear-gradient(145deg,#fff8fa,#faeef2 62%,#f4e8e5) !important;
+}
+#productModal.bb-v5-overlay .bb-v5-gallery-label{
+    flex:0 0 auto !important;
+    padding:2px 3px 13px !important;
+    color:#9b6877 !important;
+    font-size:9px !important;
+    line-height:1 !important;
+    letter-spacing:2px !important;
+    font-weight:900 !important;
+}
+#productModal.bb-v5-overlay .bb-v5-image-frame{
+    flex:1 1 auto !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+    border:1px solid #eadfe3 !important;
+    border-radius:18px !important;
+    background:#fff !important;
+}
+#productModal.bb-v5-overlay .bb-v5-main-image{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    padding:20px !important;
+    box-sizing:border-box !important;
+    object-fit:contain !important;
+    object-position:center !important;
+}
+#productModal.bb-v5-overlay .bb-v5-gallery-footer{
+    flex:0 0 70px !important;
+    height:70px !important;
+    min-height:70px !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding:11px 0 0 !important;
+    box-sizing:border-box !important;
+}
+#productModal.bb-v5-overlay .bb-v5-thumb{
+    width:56px !important;
+    height:56px !important;
+    flex:0 0 56px !important;
+    padding:4px !important;
+    box-sizing:border-box !important;
+    border:1px solid #dfd1d7 !important;
+    border-radius:10px !important;
+    background:#fff !important;
+}
+#productModal.bb-v5-overlay .bb-v5-thumb img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    border-radius:7px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-gallery-note{
+    flex:1 1 auto !important;
+    color:#8f7d84 !important;
+    font-size:10px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-swatch{
+    flex:0 0 36px !important;
+    width:36px !important;
+    height:36px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-details{
+    flex:1 1 53% !important;
+    width:53% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    display:grid !important;
+    grid-template-rows:minmax(0,1fr) auto !important;
+    overflow:hidden !important;
+    background:#fff !important;
+}
+#productModal.bb-v5-overlay .bb-v5-details-scroll{
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    padding:43px 34px 16px !important;
+    box-sizing:border-box !important;
+}
+#productModal.bb-v5-overlay .bb-v5-topline{
+    display:flex !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:8px !important;
+    margin:0 46px 14px 0 !important;
+}
+#productModal.bb-v5-overlay .bb-v5-badge{
+    min-height:27px !important;
+    padding:5px 10px !important;
+    box-sizing:border-box !important;
+}
+#productModal.bb-v5-overlay .bb-v5-favorite{
+    min-height:30px !important;
+    padding:5px 10px !important;
+    white-space:nowrap !important;
+}
+#productModal.bb-v5-overlay .bb-v5-title{
+    margin:0 45px 10px 0 !important;
+    font-size:36px !important;
+    line-height:1.04 !important;
+    letter-spacing:-.025em !important;
+}
+#productModal.bb-v5-overlay .bb-v5-price{
+    margin:0 0 17px !important;
+    font-size:29px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-stock{
+    min-height:50px !important;
+    margin-bottom:15px !important;
+    box-sizing:border-box !important;
+}
+#productModal.bb-v5-overlay .bb-v5-info-block{
+    padding:13px 0 !important;
+}
+#productModal.bb-v5-overlay .bb-v5-info-block h3{
+    margin-bottom:6px !important;
+    font-size:12px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-info-block p{
+    font-size:12px !important;
+    line-height:1.55 !important;
+}
+#productModal.bb-v5-overlay .bb-v5-reviews{
+    padding-top:13px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-reviews-head{
+    min-height:72px !important;
+    padding:10px 12px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-reviews-head h3{
+    font-size:18px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-reviews-list{
+    max-height:100px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-details .product-modal-review-box{
+    margin-top:7px !important;
+    padding:10px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-details .product-review-form textarea{
+    min-height:58px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-purchase{
+    width:100% !important;
+    box-sizing:border-box !important;
+    padding:11px 34px 17px !important;
+    border-top:1px solid #eee5e8 !important;
+    background:rgba(255,255,255,.98) !important;
+    box-shadow:0 -7px 20px rgba(65,39,49,.04) !important;
+}
+#productModal.bb-v5-overlay .bb-v5-quantity{
+    margin-bottom:8px !important;
+}
+#productModal.bb-v5-overlay .bb-v5-add{
+    min-height:48px !important;
+    border-radius:12px !important;
+}
+@media (max-width:760px){
+    #productModal.bb-v5-overlay.modal-visible{padding:10px !important;}
+    #productModal.bb-v5-overlay .bb-v5-modal{
+        width:96vw !important;
+        height:94vh !important;
+        flex-direction:column !important;
+        border-radius:20px !important;
+    }
+    #productModal.bb-v5-overlay .bb-v5-gallery{
+        flex:0 0 300px !important;
+        width:100% !important;
+        height:300px !important;
+        padding:16px !important;
+    }
+    #productModal.bb-v5-overlay .bb-v5-gallery-label{padding-bottom:8px !important;font-size:8px !important;}
+    #productModal.bb-v5-overlay .bb-v5-gallery-footer{flex-basis:50px !important;height:50px !important;min-height:50px !important;}
+    #productModal.bb-v5-overlay .bb-v5-thumb{width:42px !important;height:42px !important;flex-basis:42px !important;}
+    #productModal.bb-v5-overlay .bb-v5-details{width:100% !important;flex:1 1 auto !important;}
+    #productModal.bb-v5-overlay .bb-v5-details-scroll{padding:22px 20px 14px !important;}
+    #productModal.bb-v5-overlay .bb-v5-title{font-size:28px !important;}
+    #productModal.bb-v5-overlay .bb-v5-price{font-size:25px !important;}
+    #productModal.bb-v5-overlay .bb-v5-purchase{padding:10px 20px 14px !important;}
+}
+
+
+.favorite-remove-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+.favorite-profile-info {
+  padding-right: 48px;
+}
+
+.favorite-profile-info > span:first-child {
+  display: inline-block;
+  visibility: visible;
+  opacity: 1;
+}
+
+
+#eliminarUsuarioModal:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(33, 16, 12, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 10050;
+}
+
+.bb-delete-modal-card {
+    max-width: 440px;
+    width: 92%;
+    border-radius: 18px;
+    padding: 24px;
+    background: #fffdfb;
+    border: 1px solid #ead5cf;
+    box-shadow: 0 20px 45px rgba(58, 25, 18, 0.24);
+}
+
+.bb-delete-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #8f2d22;
+    background: #fdeae7;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.bb-delete-body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0 22px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fcf5f3;
+    border: 1px solid #f0ded9;
+}
+
+.bb-delete-icon-circle {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 50%;
+    background: #f8ded9;
+    color: #8f2d22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.bb-delete-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4a312b;
+}
+
+.bb-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.bb-btn-eliminar-modal {
+    background: #8f2d22;
+    border-color: #8f2d22;
+}
+
+.bb-btn-eliminar-modal:hover {
+    background: #732118;
+    border-color: #732118;
+}
+

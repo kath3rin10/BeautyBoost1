@@ -26,7 +26,6 @@
     </div>
     <% if (pagado && user != null) { %>
     <script>
-        // El pago fue aprobado: se vacia el carrito guardado en el navegador.
         localStorage.removeItem('beautyBoostCart_<%= user.getCorreo() %>');
     </script>
     <% } %>
