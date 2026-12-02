@@ -6,14 +6,17 @@ import java.sql.SQLException;
 
 /**
  * Conexion centralizada a la base de datos de Beauty Boost.
- * Prueba el puerto 3307 (configuracion habitual del proyecto) y luego 3306.
+ * Usa variables de entorno de Railway si estan presentes; si no, usa configuracion local.
  */
 public class Conexion {
 
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-    private static final String DATABASE = "script_beauty_boost";
+
+    private static final String HOST = System.getenv().getOrDefault("MYSQLHOST", "localhost");
+    private static final String PORT = System.getenv().getOrDefault("MYSQLPORT", "3308");
+    private static final String DATABASE = System.getenv().getOrDefault("MYSQLDATABASE", "script_beauty_boost");
+    private static final String USER = System.getenv().getOrDefault("MYSQLUSER", "root");
+    private static final String PASSWORD = System.getenv().getOrDefault("MYSQLPASSWORD", "");
 
     private Connection conn;
 
@@ -29,22 +32,17 @@ public class Conexion {
             return null;
         }
 
-        String[] urls = {
-            "jdbc:mysql://localhost:3308/" + DATABASE + "?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=America/Bogota",
-        };
+        String url = "jdbc:mysql://" + HOST + ":" + PORT + "/" + DATABASE
+                + "?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=America/Bogota";
 
-        for (String url : urls) {
-            try {
-                Connection c = DriverManager.getConnection(url, USER, PASSWORD);
-                System.out.println("Conexion exitosa a " + DATABASE + " usando " + url);
-                return c;
-            } catch (SQLException e) {
-                System.err.println("No se pudo conectar a " + url + ": " + e.getMessage());
-            }
+        try {
+            Connection c = DriverManager.getConnection(url, USER, PASSWORD);
+            System.out.println("Conexion exitosa a " + DATABASE + " (" + HOST + ":" + PORT + ")");
+            return c;
+        } catch (SQLException e) {
+            System.err.println("No se pudo conectar a " + url + ": " + e.getMessage());
+            return null;
         }
-
-        System.err.println("ERROR: No fue posible conectar con MySQL en los puertos 3307 ni 3306.");
-        return null;
     }
 
     /** Devuelve una conexion valida; si la anterior se cerro, intenta reconectar. */
