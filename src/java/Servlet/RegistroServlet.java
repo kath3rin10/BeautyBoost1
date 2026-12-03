@@ -2,15 +2,23 @@ package Servlet;
 
 import Controlador.UsuarioDAO;
 import Modelo.Usuario;
-import java.io.IOException;
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import jakarta.mail.Authenticator;
+import jakarta.mail.Message;
+import jakarta.mail.PasswordAuthentication;
+import jakarta.mail.Session;
+import jakarta.mail.Transport;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Properties;
 
 @WebServlet(name = "RegistroServlet", urlPatterns = {"/RegistroServlet"})
 public class RegistroServlet extends HttpServlet {
@@ -24,7 +32,7 @@ public class RegistroServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         request.setCharacterEncoding("UTF-8");
 
         try {
@@ -73,7 +81,7 @@ public class RegistroServlet extends HttpServlet {
                 idTipoDoc = Integer.parseInt(idTipoDocStr);
             }
             nuevoUsuario.setTipoDocumentoIdTipoDocumento(idTipoDoc);
-            nuevoUsuario.setTipoUsuarioIdTipoUsuario(4); 
+            nuevoUsuario.setTipoUsuarioIdTipoUsuario(4);
 
             if (fechaNacStr != null && !fechaNacStr.trim().isEmpty()) {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -91,10 +99,10 @@ public class RegistroServlet extends HttpServlet {
 
             if (insertado) {
                 String host = "smtp.gmail.com";
-                final String remitente = "store.beautyboost@gmail.com"; 
-                final String password = "axfvdwywpaotoqzo"; 
+                final String remitente = "store.beautyboost@gmail.com";
+                final String password = "axfvdwywpaotoqzo";
 
-                java.util.Properties props = new java.util.Properties();
+                Properties props = new Properties();
                 props.put("mail.smtp.auth", "true");
                 props.put("mail.smtp.host", host);
                 props.put("mail.smtp.port", "465");
@@ -103,21 +111,22 @@ public class RegistroServlet extends HttpServlet {
                 props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
                 props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
 
-                jakarta.mail.Session sessionMail = jakarta.mail.Session.getInstance(props, new jakarta.mail.Authenticator() {
-                    protected jakarta.mail.PasswordAuthentication getPasswordAuthentication() {
-                        return new jakarta.mail.PasswordAuthentication(remitente, password);
+                Session sessionMail = Session.getInstance(props, new Authenticator() {
+                    @Override
+                    protected PasswordAuthentication getPasswordAuthentication() {
+                        return new PasswordAuthentication(remitente, password);
                     }
                 });
 
                 // --- 1. ENVÍO DE CORREO DE BIENVENIDA AL USUARIO ---
                 try {
-                    jakarta.mail.Message message = new jakarta.mail.internet.MimeMessage(sessionMail);
-                    message.setFrom(new jakarta.mail.internet.InternetAddress(remitente));
+                    Message message = new MimeMessage(sessionMail);
+                    message.setFrom(new InternetAddress(remitente));
                     // Se asegura el trim() para evitar errores si el correo trae espacios accidentales
-                    message.setRecipients(jakarta.mail.Message.RecipientType.TO, jakarta.mail.internet.InternetAddress.parse(correo != null ? correo.trim() : ""));
+                    message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(correo != null ? correo.trim() : ""));
                     message.setSubject("¡Registro Exitoso - Bienvenido a Beauty Boost!");
 
-                    String contenidoHtml = 
+                    String contenidoHtml =
                         "<div style='font-family: Arial, sans-serif; background-color: #faf5f3; padding: 30px; color: #333;'>" +
                             "<div style='max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);'>" +
                                 "<h1 style='color: #2b2b2b; text-align: center; font-family: serif; letter-spacing: 2px;'>BEAUTY BOOST</h1>" +
@@ -139,7 +148,7 @@ public class RegistroServlet extends HttpServlet {
                         "</div>";
 
                     message.setContent(contenidoHtml, "text/html; charset=utf-8");
-                    jakarta.mail.Transport.send(message);
+                    Transport.send(message);
 
                 } catch (Exception mailEx) {
                     System.out.println("⚠️ Aviso: No se pudo enviar el correo de bienvenida al usuario: " + mailEx.getMessage());
@@ -151,9 +160,9 @@ public class RegistroServlet extends HttpServlet {
                     SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
                     String fechaActual = formatoFecha.format(new Date());
 
-                    jakarta.mail.Message messageAdmin = new jakarta.mail.internet.MimeMessage(sessionMail);
-                    messageAdmin.setFrom(new jakarta.mail.internet.InternetAddress(remitente));
-                    messageAdmin.setRecipients(jakarta.mail.Message.RecipientType.TO, jakarta.mail.internet.InternetAddress.parse("store.beautyboost@gmail.com"));
+                    Message messageAdmin = new MimeMessage(sessionMail);
+                    messageAdmin.setFrom(new InternetAddress(remitente));
+                    messageAdmin.setRecipients(Message.RecipientType.TO, InternetAddress.parse("store.beautyboost@gmail.com"));
                     messageAdmin.setSubject("Nuevo Registro de Usuario en el Sistema");
 
                     String contenidoAdminHTML = "<div style='font-family: Arial, sans-serif; padding: 20px; color: #333;'>" +
@@ -170,7 +179,7 @@ public class RegistroServlet extends HttpServlet {
                             "</div>";
 
                     messageAdmin.setContent(contenidoAdminHTML, "text/html; charset=utf-8");
-                    jakarta.mail.Transport.send(messageAdmin);
+                    Transport.send(messageAdmin);
 
                 } catch (Exception adminMailEx) {
                     System.out.println("⚠️ Aviso: No se pudo enviar la notificación al administrador: " + adminMailEx.getMessage());
